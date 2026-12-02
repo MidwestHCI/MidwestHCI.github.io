@@ -1,0 +1,87 @@
+name: Join the MidwestHCI 3D Map
+description: Submit your profile, university, headshot, and public links to be added to the MidwestHCI 3D community map.
+title: "[Join Map] Your Name — Your University"
+labels: ["join-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to **MidwestHCI**! Fill out the form below (or submit directly from the website's **+ Join Us** modal, which pre-fills this form for you).
+        Once a MidwestHCI organizer adds the `approved` label, your pin will automatically be published to the live 3D map.
+
+  - type: input
+    id: name
+    attributes:
+      label: Full Name
+      placeholder: "e.g., Dr. Maya Chen"
+    validations:
+      required: true
+
+  - type: input
+    id: role
+    attributes:
+      label: Role / Title
+      placeholder: "e.g., Assistant Professor, HCI / Ph.D. Candidate, CS"
+    validations:
+      required: true
+
+  - type: input
+    id: university
+    attributes:
+      label: University / Institution
+      description: Use one of the listed Midwest campuses or enter your campus name + city/state.
+      placeholder: "e.g., University of Illinois Urbana-Champaign (UIUC)"
+    validations:
+      required: true
+
+  - type: input
+    id: lab
+    attributes:
+      label: Research Lab / Group (optional)
+      placeholder: "e.g., Human-AI Systems Lab"
+
+  - type: input
+    id: website
+    attributes:
+      label: Personal Website or Lab URL
+      placeholder: "https://yourlab.university.edu"
+    validations:
+      required: true
+
+  - type: input
+    id: scholar
+    attributes:
+      label: Google Scholar URL (optional)
+      placeholder: "https://scholar.google.com/citations?user=..."
+
+  - type: input
+    id: social
+    attributes:
+      label: GitHub / LinkedIn / X URL (optional)
+      placeholder: "https://github.com/username"
+
+  - type: textarea
+    id: headshot
+    attributes:
+      label: Headshot Image URL (or drag-and-drop your photo here)
+      description: Paste a public photo URL, OR drag-and-drop an image directly into this box so GitHub hosts it for you. Leave blank to use a monogram badge.
+      placeholder: "https://cs.university.edu/images/photo.jpg"
+
+  - type: input
+    id: themes
+    attributes:
+      label: Human-AI Research Focus Areas (comma-separated)
+      placeholder: "Human-AI Collaboration, Interactive ML & Visualization, Robotics & HRI"
+
+  - type: textarea
+    id: bio
+    attributes:
+      label: Collaboration Interest / Short Bio
+      placeholder: "What Human-AI questions are you excited to explore with Midwest peers?"
+
+  - type: textarea
+    id: payload
+    attributes:
+      label: Structured Submission JSON (auto-filled by website)
+      description: If you clicked "Submit via GitHub" from the MidwestHCI website, this block is already filled out for 1-click organizer approval.
+      render: json

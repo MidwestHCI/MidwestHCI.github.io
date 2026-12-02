@@ -1,0 +1,107 @@
+name: Approve MidwestHCI Map Member
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish-member:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'join-request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Parse submission and update community.json
+        id: update
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const body = process.env.ISSUE_BODY || '';
+          const issueNum = process.env.ISSUE_NUMBER;
+          const communityPath = path.join(process.cwd(), 'community.json');
+          const data = JSON.parse(fs.readFileSync(communityPath, 'utf8'));
+
+          const jsonMatch = body.match(/```json\s*([\s\S]*?)```/i);
+          if (!jsonMatch) {
+            console.error('No ```json block found in issue body. Please verify submission payload.');
+            process.exit(1);
+          }
+
+          const payload = JSON.parse(jsonMatch[1].trim());
+          const researcher = payload.researcher || payload;
+          if (!researcher?.name || !researcher?.universityId) {
+            console.error('Submission JSON missing required name or universityId.');
+            process.exit(1);
+          }
+
+          const imgMatch = body.match(/https:\/\/github\.com\/user-attachments\/assets\/[^\s)"']+/i)
+            || body.match(/!\[[^\]]*\]\((https:\/\/[^)\s]+)\)/i);
+          if (imgMatch && (!researcher.avatarUrl || researcher.avatarUrl.startsWith('data:'))) {
+            researcher.avatarUrl = imgMatch[1] || imgMatch[0];
+          }
+
+          if (researcher.avatarUrl && researcher.avatarUrl.startsWith('data:image/jpeg')) {
+            researcher.avatarUrl = '';
+          }
+
+          researcher.id = researcher.id || `member-gh-${issueNum}`;
+          researcher.isOrganizer = false;
+          researcher.isSample = false;
+          delete researcher.addedLocally;
+
+          if (payload.customUniversity?.id) {
+            const existsU = data.customUniversities.some((u) => u.id === payload.customUniversity.id);
+            if (!existsU) data.customUniversities.push(payload.customUniversity);
+          }
+
+          if (Array.isArray(payload.customThemes)) {
+            payload.customThemes.forEach((t) => {
+              if (t?.id && !data.customThemes.some((x) => x.id === t.id)) {
+                data.customThemes.push(t);
+              }
+            });
+          }
+
+          const existingIdx = data.researchers.findIndex((r) => r.id === researcher.id);
+          if (existingIdx >= 0) data.researchers[existingIdx] = researcher;
+          else data.researchers.push(researcher);
+
+          data.updatedAt = new Date().toISOString();
+          fs.writeFileSync(communityPath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+          console.log(`Added ${researcher.name} to community.json`);
+          EOF
+
+      - name: Commit updated community.json
+        run: |
+          git config user.name "midwesthci-bot"
+          git config user.email "midwesthci-bot@users.noreply.github.com"
+          git add community.json
+          git diff --staged --quiet || git commit -m "Add approved map member from issue #${{ github.event.issue.number }}"
+          git push
+
+      - name: Welcome member and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: 'Welcome to **MidwestHCI**! Your profile has been approved and added to the live 3D map.'
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });
