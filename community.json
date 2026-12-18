@@ -1,6 +1,6 @@
 {
   "community": "MidwestHCI — Approved Community Directory",
-  "updatedAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-12-18T23:24:42.366Z",
   "customUniversities": [],
   "customThemes": [],
   "researchers": [
@@ -21,6 +21,28 @@
       "avatarUrl": "",
       "isSample": false,
       "isOrganizer": false
+    },
+    {
+      "id": "member-1797635821329",
+      "name": "Jason Wu",
+      "role": "Assistant Professor of Computer Science",
+      "universityId": "purdue",
+      "lab": "CIDER Lab",
+      "themes": [
+        "human-ai",
+        "creative-ai",
+        "health-civic"
+      ],
+      "bio": "My research applies computational modeling to understand and improve how humans interact with computers.",
+      "links": {
+        "website": "https://ciderlab.org/",
+        "scholar": "https://scholar.google.com/citations?user=aKqh7zIAAAAJ",
+        "social": "https://x.com/jasonwuishere"
+      },
+      "avatarUrl": "https://www.cs.purdue.edu/people/images-landscape/faculty/jasonwu.jpg",
+      "isSample": false,
+      "isOrganizer": false,
+      "joinedAt": "2026-12-18"
     }
   ]
 }
