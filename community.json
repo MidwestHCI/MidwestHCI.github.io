@@ -3,5 +3,24 @@
   "updatedAt": "2026-11-30T00:00:00.000Z",
   "customUniversities": [],
   "customThemes": [],
-  "researchers": []
+  "researchers": [
+    {
+      "id": "member-q-vera-liao",
+      "name": "Q. Vera Liao",
+      "role": "",
+      "universityId": "umich",
+      "lab": "",
+      "themes": [
+        "human-ai",
+        "trust-alignment"
+      ],
+      "bio": "Human-AI interaction, explainable AI and responsible AI",
+      "links": {
+        "website": "https://www.qveraliao.com/"
+      },
+      "avatarUrl": "",
+      "isSample": false,
+      "isOrganizer": false
+    }
+  ]
 }
