@@ -1,0 +1,25 @@
+.hud-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hud-menu-toggle:not([hidden]) {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .hud-menu-toggle[aria-expanded="true"] {
+    border-color: var(--accent-cyan);
+  }
+
+  .hud-menu-toggle:not([hidden])[aria-expanded="false"] ~ :is(.hud-actions, .hud-context) {
+    display: none;
+  }
+}
