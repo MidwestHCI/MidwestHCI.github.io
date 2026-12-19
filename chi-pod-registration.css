@@ -1,0 +1,203 @@
+/* ==========================================================================
+   MidwestHCI CHI Pod in-modal registration
+   Uses map design tokens (--text-*, --radius-*, accent orange/navy) so the
+   form matches dark + light themes already defined on the map UI.
+   ========================================================================== */
+
+#pod-schedule-dialog.is-registration-view .poster-shell {
+  min-height: min(72dvh, 720px);
+}
+
+/* Author .poster-canvas { display:flex } can beat the bare [hidden] UA rule
+   in some browsers — force a clean swap to the registration view. */
+#pod-schedule-dialog.is-registration-view .poster-canvas {
+  display: none !important;
+}
+
+.chi-pod-registration-view[hidden],
+.chi-pod-reg-form[hidden],
+.chi-pod-reg-success[hidden] {
+  display: none !important;
+}
+
+.chi-pod-registration-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.35rem 0 0.75rem;
+  animation: chi-pod-view-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes chi-pod-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chi-pod-reg-form {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem 1.25rem;
+}
+
+.chi-pod-reg-lead {
+  margin: 0.15rem 0 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.chi-pod-req {
+  color: var(--accent-illini-orange);
+  font-weight: 700;
+}
+
+.chi-pod-error-msg {
+  display: none;
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--accent-danger);
+}
+
+.chi-pod-error-msg:not([hidden]) {
+  display: block;
+}
+
+.chi-pod-form-alert {
+  margin: 0.2rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  background: rgba(136, 19, 55, 0.22);
+  color: #fecdd3;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.chi-pod-form-alert.is-info {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(14, 116, 144, 0.22);
+  color: #bae6fd;
+}
+
+html[data-theme="light"] .chi-pod-form-alert {
+  background: #fff1f2;
+  border-color: #fda4af;
+  color: #9f1239;
+}
+
+html[data-theme="light"] .chi-pod-form-alert.is-info {
+  background: #ecfeff;
+  border-color: #67e8f9;
+  color: #155e75;
+}
+
+.chi-pod-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+}
+
+.chi-pod-submit-btn {
+  min-height: 42px;
+  padding: 0.55rem 1.15rem;
+  position: relative;
+}
+
+.chi-pod-submit-btn.is-sending {
+  cursor: wait;
+  opacity: 0.92;
+}
+
+.chi-pod-spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: chi-pod-spin 0.7s linear infinite;
+}
+
+.chi-pod-submit-btn .chi-pod-spinner[hidden] {
+  display: none !important;
+}
+
+@keyframes chi-pod-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.chi-pod-reg-success {
+  max-width: 480px;
+  margin: 1.5rem auto;
+  padding: 1.6rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  animation: chi-pod-view-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chi-pod-reg-success[hidden] {
+  display: none !important;
+}
+
+.chi-pod-success-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ecfdf5;
+  background: linear-gradient(135deg, #047857, #34d399);
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
+}
+
+.chi-pod-reg-success h3 {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+
+.chi-pod-reg-success p {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.chi-pod-back-btn {
+  letter-spacing: 0.01em;
+}
+
+#pod-schedule-dialog .poster-toolbar-actions .chi-pod-back-btn[hidden],
+#pod-schedule-dialog .poster-toolbar-actions .js-gather-3d[hidden],
+#pod-schedule-dialog .poster-toolbar-actions .js-read-aloud[hidden],
+#pod-schedule-dialog .poster-toolbar-actions .js-toggle-expand[hidden],
+#pod-schedule-dialog .poster-toolbar-actions .js-print-poster[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .chi-pod-reg-form {
+    padding: 0.65rem 0.9rem 1rem;
+  }
+
+  .chi-pod-registration-view {
+    padding-top: 0.15rem;
+  }
+
+  #pod-schedule-dialog.is-registration-view .poster-toolbar-actions {
+    flex-wrap: wrap;
+  }
+}
