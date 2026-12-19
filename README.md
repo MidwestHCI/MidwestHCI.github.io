@@ -5,7 +5,7 @@
   <img src="midwesthci-logo-uiuc.png" alt="MidwestHCI" width="360">
 </picture>
 
-# MidwestHCI
+# Midwest SIGCHI Pod 
 
 Interactive 3D community map for Human-Computer Interaction & Human-AI Collaboration researchers across the Midwest
 
