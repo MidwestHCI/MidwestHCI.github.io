@@ -87,6 +87,19 @@
         novalidate: true,
       },
       [
+        el("input", {
+          type: "text",
+          id: "chi-pod_company_website",
+          name: "company_website",
+          tabindex: "-1",
+          autocomplete: "off",
+          "aria-hidden": "true",
+          style: {
+            display: "none",
+            position: "absolute",
+            left: "-9999px",
+          },
+        }),
         el("div", { className: "form-section-group" }, [
           el("h3", {
             id: "chi-pod-reg-heading",
@@ -483,6 +496,7 @@
     }
 
     function buildPayload() {
+      var honeypot = document.getElementById("chi-pod_company_website");
       return {
         event: "chi-pod-registration",
         fullName: (document.getElementById("chi-pod-full-name").value || "").trim(),
@@ -490,6 +504,7 @@
         affiliation: (document.getElementById("chi-pod-affiliation").value || "").trim(),
         role: document.getElementById("chi-pod-role").value || "",
         notes: (document.getElementById("chi-pod-notes").value || "").trim(),
+        company_website: honeypot ? honeypot.value || "" : "",
         user_agent: navigator.userAgent,
         submitted_at: new Date().toISOString(),
       };
@@ -507,6 +522,14 @@
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+
+        // Bots that fill every input trip this; skip network and show success silently.
+        var honeypot = document.getElementById("chi-pod_company_website");
+        if (honeypot && String(honeypot.value || "").trim() !== "") {
+          showSuccessView(false);
+          return;
+        }
+
         if (!validateForm()) return;
 
         var payload = buildPayload();
