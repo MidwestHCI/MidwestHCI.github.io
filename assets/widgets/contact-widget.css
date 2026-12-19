@@ -1,0 +1,888 @@
+/* ==========================================================================
+   MidwestHCI Contact Widget
+   Modeled on SocioAI's floating Contact us widget (socioai-sig.github.io).
+   Self-contained so organizers can tweak look without touching the map bundle.
+   ========================================================================== */
+
+:root {
+  /* Shared clearance used by spotlight companion rules */
+  --mwchi-contact-launcher-bottom: max(112px, calc(20px + 76px + 16px + env(safe-area-inset-bottom, 0px)));
+  --mwchi-contact-launcher-height: 48px;
+  --mwchi-contact-stack-gap: 14px;
+  --mwchi-contact-panel-clearance: calc(
+    var(--mwchi-contact-launcher-bottom) + var(--mwchi-contact-launcher-height) + var(--mwchi-contact-stack-gap)
+  );
+}
+
+.mwchi-contact-launcher {
+  --mwchi-contact-navy: #132a4c;
+  --mwchi-contact-navy-deep: #0b1930;
+  --mwchi-contact-orange: #d9622c;
+  --mwchi-contact-orange-bright: #f97316;
+  --mwchi-contact-orange-light: #f2a06b;
+  --mwchi-contact-paper: #faf8f4;
+  --mwchi-contact-line: #e4ddd0;
+  --mwchi-contact-ink: #1c1c1c;
+  --mwchi-contact-muted: #6b6a66;
+
+  /* Sit above the compass rose (desktop: bottom 20px + 76px) with a clean gap */
+  position: fixed;
+  bottom: var(--mwchi-contact-launcher-bottom);
+  right: max(18px, env(safe-area-inset-right, 0px));
+  z-index: 1600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 14px;
+  background: linear-gradient(135deg, #0b1930, #132a4c);
+  color: #fff;
+  border: 1px solid rgba(242, 160, 107, 0.35);
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(12, 29, 56, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease,
+    background 0.3s ease,
+    right 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.mwchi-contact-launcher:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(217, 98, 44, 0.35), 0 4px 12px rgba(12, 29, 56, 0.2);
+  border-color: var(--mwchi-contact-orange-light);
+}
+
+.mwchi-contact-launcher:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.mwchi-contact-launcher-bubble {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mwchi-contact-orange-light);
+}
+
+.mwchi-contact-launcher .mwchi-contact-icon-close {
+  display: none;
+}
+
+.mwchi-contact-launcher.is-active .mwchi-contact-icon-msg {
+  display: none;
+}
+
+.mwchi-contact-launcher.is-active .mwchi-contact-icon-close {
+  display: block;
+}
+
+.mwchi-contact-launcher.is-active .mwchi-contact-launcher-ping {
+  display: none;
+}
+
+.mwchi-contact-launcher-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f4f1ea;
+}
+
+.mwchi-contact-launcher-ping {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 0 2px var(--mwchi-contact-navy-deep);
+  animation: mwchi-contact-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes mwchi-contact-ping {
+  0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+  70% { box-shadow: 0 0 0 7px rgba(46, 204, 113, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+.mwchi-contact-drawer {
+  --mwchi-contact-navy: #132a4c;
+  --mwchi-contact-navy-deep: #0b1930;
+  --mwchi-contact-orange: #d9622c;
+  --mwchi-contact-orange-bright: #f97316;
+  --mwchi-contact-orange-light: #f2a06b;
+  --mwchi-contact-paper: rgba(250, 248, 244, 0.72);
+  --mwchi-contact-surface: rgba(255, 255, 255, 0.78);
+  --mwchi-contact-header-bg: rgba(11, 25, 48, 0.82);
+  --mwchi-contact-input-bg: rgba(255, 255, 255, 0.92);
+  --mwchi-contact-line: rgba(228, 221, 208, 0.72);
+  --mwchi-contact-ink: #1c1c1c;
+  --mwchi-contact-muted: #5c5b57;
+  --mwchi-contact-progress: #f97316;
+  --mwchi-contact-progress-glow: rgba(249, 115, 22, 0.45);
+  --mwchi-contact-sending-pill-bg: rgba(249, 115, 22, 0.14);
+  --mwchi-contact-sending-pill-border: rgba(217, 98, 44, 0.32);
+  --mwchi-contact-sending-pill-text: #8f320c;
+  --mwchi-contact-disabled-bg: rgba(243, 240, 234, 0.72);
+  --mwchi-contact-disabled-text: #6f6c66;
+  --mwchi-contact-panel-bg: rgba(255, 255, 255, 0.70);
+
+  position: fixed;
+  /* Keep the card between the top HUD and the launcher/compass stack */
+  top: max(88px, calc(12px + env(safe-area-inset-top, 0px)));
+  bottom: max(168px, calc(20px + 76px + 16px + 48px + env(safe-area-inset-bottom, 0px)));
+  right: max(18px, env(safe-area-inset-right, 0px));
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  height: auto;
+  max-height: none;
+  background: var(--mwchi-contact-panel-bg);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  border-radius: 16px;
+  border: 1px solid var(--mwchi-contact-line);
+  box-shadow: 0 22px 55px rgba(12, 29, 56, 0.22), 0 6px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Above mobile researcher spotlight (1650); below mobile directory (1700) */
+  z-index: 1680;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--mwchi-contact-ink);
+  animation: mwchi-contact-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html[data-theme="dark"] .mwchi-contact-drawer {
+  --mwchi-contact-paper: rgba(18, 28, 46, 0.62);
+  --mwchi-contact-surface: rgba(21, 35, 56, 0.72);
+  --mwchi-contact-header-bg: rgba(8, 16, 30, 0.84);
+  --mwchi-contact-input-bg: rgba(15, 26, 44, 0.88);
+  --mwchi-contact-line: rgba(148, 163, 184, 0.3);
+  --mwchi-contact-ink: #f1f5f9;
+  --mwchi-contact-muted: #a8b4c4;
+  --mwchi-contact-progress: #fb923c;
+  --mwchi-contact-progress-glow: rgba(251, 146, 60, 0.5);
+  --mwchi-contact-sending-pill-bg: rgba(251, 146, 60, 0.16);
+  --mwchi-contact-sending-pill-border: rgba(251, 146, 60, 0.38);
+  --mwchi-contact-sending-pill-text: #fdba74;
+  --mwchi-contact-disabled-bg: rgba(15, 23, 42, 0.55);
+  --mwchi-contact-disabled-text: #94a3b8;
+  --mwchi-contact-panel-bg: rgba(15, 26, 44, 0.70);
+  border-color: rgba(148, 163, 184, 0.3);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.mwchi-contact-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: transparent;
+  transition: opacity 0.2s ease;
+}
+
+.mwchi-contact-drawer.is-sending .mwchi-contact-progress {
+  opacity: 1;
+}
+
+.mwchi-contact-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--mwchi-contact-progress) 35%,
+    var(--mwchi-contact-orange-light) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px var(--mwchi-contact-progress-glow);
+  transform: translateX(-120%);
+}
+
+.mwchi-contact-drawer.is-sending .mwchi-contact-progress-bar {
+  animation: mwchi-contact-progress-indeterminate 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes mwchi-contact-progress-indeterminate {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+.mwchi-contact-drawer[hidden] {
+  display: none !important;
+}
+
+@keyframes mwchi-contact-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mwchi-contact-header {
+  background: var(--mwchi-contact-header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mwchi-contact-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mwchi-contact-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(242, 160, 107, 0.22) 0%, rgba(19, 42, 76, 0.5) 100%);
+  border: 1px solid rgba(242, 160, 107, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.mwchi-contact-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mwchi-contact-header h3 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.mwchi-contact-status {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 3px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mwchi-contact-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2ecc71;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.mwchi-contact-close-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.mwchi-contact-close-btn:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.mwchi-contact-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 16px 20px;
+  background: var(--mwchi-contact-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mwchi-contact-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 94%;
+}
+
+.mwchi-contact-msg .mwchi-contact-msg-content {
+  background: var(--mwchi-contact-surface);
+  border: 1px solid var(--mwchi-contact-line);
+  border-radius: 12px;
+  border-top-left-radius: 4px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 8px rgba(19, 42, 76, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mwchi-contact-msg-content p {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--mwchi-contact-ink);
+}
+
+.mwchi-contact-msg-content p:last-child {
+  margin-bottom: 0;
+}
+
+.mwchi-contact-msg-time {
+  font-size: 0.68rem;
+  color: var(--mwchi-contact-muted);
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+.mwchi-contact-pills-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--mwchi-contact-surface);
+  border: 1px solid var(--mwchi-contact-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mwchi-contact-pills-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mwchi-contact-muted);
+}
+
+.mwchi-contact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mwchi-contact-pill {
+  background: var(--mwchi-contact-input-bg);
+  border: 1px solid var(--mwchi-contact-line);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--mwchi-contact-navy-deep);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.mwchi-contact-pill:hover {
+  border-color: var(--mwchi-contact-orange-light);
+  background: rgba(217, 98, 44, 0.04);
+}
+
+.mwchi-contact-pill.active {
+  background: rgba(249, 115, 22, 0.12);
+  border-color: var(--mwchi-contact-orange);
+  color: var(--mwchi-contact-orange-bright);
+  font-weight: 600;
+}
+
+.mwchi-contact-pill:disabled,
+.mwchi-contact-pills-wrap.is-disabled .mwchi-contact-pill {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .mwchi-contact-pill {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .mwchi-contact-pill.active {
+  background: rgba(249, 115, 22, 0.22);
+  color: #fdba74;
+}
+
+html[data-theme="dark"] .mwchi-contact-form input,
+html[data-theme="dark"] .mwchi-contact-form textarea {
+  color: var(--mwchi-contact-ink);
+  border-color: var(--mwchi-contact-line);
+}
+
+html[data-theme="dark"] .mwchi-contact-form label {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .mwchi-contact-alert {
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(249, 115, 22, 0.35);
+  color: #fdba74;
+}
+
+html[data-theme="dark"] .mwchi-contact-alert.is-info {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .mwchi-contact-success h4 {
+  color: #f8fafc;
+}
+
+.mwchi-contact-form {
+  background: var(--mwchi-contact-surface);
+  border: 1px solid var(--mwchi-contact-line);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(19, 42, 76, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mwchi-contact-form .mwchi-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mwchi-contact-form label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mwchi-contact-navy-deep);
+}
+
+.mwchi-contact-form label .opt {
+  font-weight: 400;
+  color: var(--mwchi-contact-muted);
+  font-size: 0.72rem;
+}
+
+.mwchi-contact-form label .req {
+  color: var(--mwchi-contact-orange);
+  font-weight: 700;
+}
+
+.mwchi-contact-form input,
+.mwchi-contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--mwchi-contact-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  color: var(--mwchi-contact-ink);
+  background: var(--mwchi-contact-input-bg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.mwchi-contact-form input:focus,
+.mwchi-contact-form textarea:focus {
+  outline: none;
+  border-color: var(--mwchi-contact-orange);
+  box-shadow: 0 0 0 3px rgba(217, 98, 44, 0.12);
+}
+
+.mwchi-contact-form input:disabled,
+.mwchi-contact-form textarea:disabled {
+  background: var(--mwchi-contact-disabled-bg);
+  color: var(--mwchi-contact-disabled-text);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.mwchi-contact-form.is-sending {
+  pointer-events: none;
+}
+
+.mwchi-contact-form textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.mwchi-contact-char-counter {
+  font-size: 0.68rem;
+  color: var(--mwchi-contact-muted);
+  text-align: right;
+  margin-top: 2px;
+}
+
+.mwchi-contact-alert {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  background: rgba(217, 98, 44, 0.1);
+  border: 1px solid rgba(217, 98, 44, 0.3);
+  color: #a43a0f;
+}
+
+.mwchi-contact-alert.is-info {
+  background: rgba(19, 42, 76, 0.06);
+  border-color: rgba(19, 42, 76, 0.18);
+  color: var(--mwchi-contact-navy);
+}
+
+.mwchi-contact-sending-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+  max-height: 0;
+  margin: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  opacity: 0;
+  border-radius: 999px;
+  background: var(--mwchi-contact-sending-pill-bg);
+  border: 1px solid transparent;
+  color: var(--mwchi-contact-sending-pill-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    max-height 0.22s ease,
+    opacity 0.2s ease,
+    margin 0.22s ease,
+    padding 0.22s ease,
+    border-color 0.2s ease;
+}
+
+.mwchi-contact-sending-status.is-visible {
+  max-height: 40px;
+  margin: 2px 0 0;
+  padding: 7px 12px;
+  opacity: 1;
+  border-color: var(--mwchi-contact-sending-pill-border);
+}
+
+.mwchi-contact-sending-status-text {
+  line-height: 1.2;
+}
+
+.mwchi-contact-sending-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 8px;
+}
+
+.mwchi-contact-sending-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: mwchi-contact-dot-pulse 1.05s ease-in-out infinite;
+}
+
+.mwchi-contact-sending-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.mwchi-contact-sending-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes mwchi-contact-dot-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-1.5px);
+  }
+}
+
+.mwchi-contact-submit {
+  position: relative;
+  background: var(--mwchi-contact-orange);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-height: 42px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.mwchi-contact-submit:hover:not(:disabled) {
+  background: #c35220;
+  transform: translateY(-1px);
+}
+
+.mwchi-contact-submit:disabled {
+  cursor: not-allowed;
+}
+
+.mwchi-contact-submit.is-sending {
+  opacity: 0.92;
+  background: #c35220;
+  transform: none;
+}
+
+.mwchi-contact-submit-spinner {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: mwchi-contact-spin 0.7s linear infinite;
+}
+
+.mwchi-contact-submit.is-sending .mwchi-contact-submit-spinner {
+  display: inline-block;
+}
+
+.mwchi-contact-submit.is-sending .mwchi-contact-submit-icon {
+  display: none;
+}
+
+@keyframes mwchi-contact-spin {
+  to { transform: rotate(360deg); }
+}
+
+html[data-theme="dark"] .mwchi-contact-submit.is-sending {
+  background: #ea580c;
+}
+
+.mwchi-contact-success {
+  background: var(--mwchi-contact-surface);
+  border: 1px solid var(--mwchi-contact-line);
+  border-radius: 12px;
+  padding: 24px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mwchi-contact-success .mwchi-contact-success-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(46, 204, 113, 0.12);
+  color: #27ae60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.mwchi-contact-success h4 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--mwchi-contact-navy-deep);
+  margin: 0;
+}
+
+.mwchi-contact-success p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--mwchi-contact-muted);
+  margin: 0 0 10px;
+}
+
+.mwchi-contact-reset {
+  background: var(--mwchi-contact-navy-deep);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mwchi-contact-reset:hover {
+  background: var(--mwchi-contact-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mwchi-contact-launcher,
+  .mwchi-contact-launcher:hover,
+  .mwchi-contact-drawer,
+  .mwchi-contact-pill,
+  .mwchi-contact-submit,
+  .mwchi-contact-close-btn,
+  .mwchi-contact-sending-status {
+    transition: none;
+    animation: none;
+  }
+
+  .mwchi-contact-launcher-ping,
+  .mwchi-contact-drawer.is-sending .mwchi-contact-progress-bar,
+  .mwchi-contact-submit-spinner,
+  .mwchi-contact-sending-dots span {
+    animation: none;
+  }
+
+  /* Clear non-spinning sending affordance for reduced motion */
+  .mwchi-contact-drawer.is-sending .mwchi-contact-progress {
+    opacity: 1;
+    background: rgba(249, 115, 22, 0.22);
+  }
+
+  .mwchi-contact-drawer.is-sending .mwchi-contact-progress-bar {
+    width: 100%;
+    transform: none;
+    background: var(--mwchi-contact-progress);
+    box-shadow: none;
+    opacity: 0.85;
+  }
+
+  .mwchi-contact-submit.is-sending .mwchi-contact-submit-spinner {
+    display: inline-block;
+    border-color: rgba(255, 255, 255, 0.55);
+    border-top-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .mwchi-contact-sending-dots span {
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .mwchi-contact-sending-status.is-visible {
+    max-height: 40px;
+    opacity: 1;
+  }
+}
+
+/* Compass rises on narrow screens; keep the launcher clear of it + bottom dock */
+@media (max-width: 640px) {
+  :root {
+    --mwchi-contact-launcher-bottom: max(148px, calc(64px + 52px + 18px + env(safe-area-inset-bottom, 0px)));
+    --mwchi-contact-launcher-height: 44px;
+  }
+
+  .mwchi-contact-launcher {
+    bottom: var(--mwchi-contact-launcher-bottom);
+    right: max(10px, env(safe-area-inset-right, 0px));
+    padding: 10px 14px;
+  }
+
+  .mwchi-contact-launcher-label {
+    display: none;
+  }
+
+  .mwchi-contact-drawer {
+    right: 12px;
+    left: 12px;
+    top: max(72px, calc(8px + env(safe-area-inset-top, 0px)));
+    bottom: max(210px, calc(64px + 52px + 18px + 56px + env(safe-area-inset-bottom, 0px)));
+    width: auto;
+    max-width: none;
+    height: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Companion layout: keep Contact us clear of researcher spotlight / directory
+   without editing the map bundle. Card content scrolls inside the shorter pane.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 641px) {
+  /* Leave room under the right-side spotlight for launcher + compass */
+  #researcher-spotlight.researcher-spotlight:not([hidden]) {
+    max-height: calc(100dvh - 82px - var(--mwchi-contact-panel-clearance));
+  }
+
+  body:has(#event-banner:not([hidden])) #researcher-spotlight.researcher-spotlight:not([hidden]) {
+    max-height: calc(100dvh - 156px - var(--mwchi-contact-panel-clearance));
+  }
+}
+
+@media (max-width: 640px) {
+  /* Float the bottom sheet above the Contact launcher + compass cluster */
+  #researcher-spotlight.researcher-spotlight:not([hidden]),
+  body:has(#event-banner:not([hidden])) #researcher-spotlight.researcher-spotlight:not([hidden]) {
+    bottom: max(
+      196px,
+      calc(var(--mwchi-contact-launcher-bottom) + var(--mwchi-contact-launcher-height) + 12px)
+    );
+    max-height: min(
+      55dvh,
+      calc(
+        100dvh - max(72px, env(safe-area-inset-top, 0px)) -
+          max(
+            196px,
+            calc(var(--mwchi-contact-launcher-bottom) + var(--mwchi-contact-launcher-height) + 12px)
+          )
+      )
+    );
+  }
+
+  /* Fullscreen directory covers the map — tuck Contact so it is not trapped underneath */
+  html.mwchi-directory-open .mwchi-contact-launcher:not(.is-active),
+  html.mwchi-directory-open .mwchi-contact-drawer[hidden] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px) scale(0.96);
+  }
+
+  /* While Contact is open, softly tuck the bottom sheet so the form is fully usable */
+  html.mwchi-contact-open #researcher-spotlight.researcher-spotlight:not([hidden]) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mwchi-contact-launcher {
+    transition: box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  }
+}
