@@ -12,7 +12,8 @@
 
   // ─── Paste the registration webhook URL (Apps Script /exec or similar) ───
   // Example: 'https://script.google.com/macros/s/AKfycb.../exec'
-  var CHI_POD_REGISTRATION_WEBHOOK_URL = "";
+  var CHI_POD_REGISTRATION_WEBHOOK_URL =
+    "https://script.google.com/macros/s/AKfycbwfOpzY5UoNAz6Vf7aKXwOlC4rb9Fy9_fYrZgb2i8tZy5DTAEHHuJRdFu_wP9F7udv0yA/exec";
 
   var ROLES = [
     "Faculty",
