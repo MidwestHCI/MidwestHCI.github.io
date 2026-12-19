@@ -163,3 +163,13 @@ Upcoming MidwestHCI events are featured in the top bar of [midwesthci.github.io]
 | [`index.html`](index.html) & [`assets/`](assets/) | Site shell and built front-end assets (update via PR to `main`) |
 
 </dd></dl>
+
+---
+
+## License
+
+<dl><dd>
+
+Copyright (c) 2026 MidwestHCI. Licensed under the [MIT License](LICENSE).
+
+</dd></dl>
