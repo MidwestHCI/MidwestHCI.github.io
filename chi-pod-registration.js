@@ -105,12 +105,26 @@
           el("h3", {
             id: "chi-pod-reg-heading",
             className: "form-section-heading",
-            text: "Register for Our first CHI Pod!",
+            text: "Pre-Register for Our first CHI Pod!",
           }),
           el("p", {
             className: "chi-pod-reg-lead",
             text: "Tell us a bit about yourself. Required fields are marked with an asterisk.",
           }),
+          el(
+            "aside",
+            {
+              className: "chi-pod-prereg-notice",
+              role: "note",
+              "aria-label": "Pre-registration notice",
+            },
+            [
+              el("p", {
+                text:
+                  "This is a pre-registration form. Because seats are limited, submitting this form does not guarantee a seat — organizers will follow up by email to confirm attendance.",
+              }),
+            ]
+          ),
         ]),
         field(
           "chi-pod-full-name",
@@ -203,7 +217,7 @@
               className: "btn-primary chi-pod-submit-btn",
             },
             [
-              el("span", { className: "chi-pod-submit-label", text: "Submit registration" }),
+              el("span", { className: "chi-pod-submit-label", text: "Submit pre-registration" }),
               el("span", {
                 className: "chi-pod-spinner",
                 "aria-hidden": "true",
@@ -242,10 +256,10 @@
             return svg;
           })(),
         ]),
-        el("h3", { text: "You're registered!" }),
+        el("h3", { text: "Pre-registration received!" }),
         el("p", {
           id: "chi-pod-success-msg",
-          text: "Thanks for registering for Our first CHI Pod! We'll be in touch with details.",
+          text: "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed — organizers will follow up by email to confirm your spot.",
         }),
         el("button", {
           type: "button",
@@ -378,7 +392,7 @@
       var spinner = btn.querySelector(".chi-pod-spinner");
       btn.disabled = !!isSubmitting;
       btn.classList.toggle("is-sending", !!isSubmitting);
-      if (label) label.textContent = isSubmitting ? "Sending…" : "Submit registration";
+      if (label) label.textContent = isSubmitting ? "Sending…" : "Submit pre-registration";
       if (spinner) spinner.hidden = !isSubmitting;
       btn.setAttribute("aria-busy", isSubmitting ? "true" : "false");
     }
@@ -454,8 +468,8 @@
       if (success) success.hidden = false;
       if (msg) {
         msg.textContent = isDemo
-          ? "Thanks for registering for Our first CHI Pod! (Demo mode — set CHI_POD_REGISTRATION_WEBHOOK_URL to deliver registrations.)"
-          : "Thanks for registering for Our first CHI Pod! We'll be in touch with details.";
+          ? "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed — organizers will follow up by email to confirm your spot. (Demo mode — set CHI_POD_REGISTRATION_WEBHOOK_URL to deliver registrations.)"
+          : "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed — organizers will follow up by email to confirm your spot.";
       }
       var back = success && success.querySelector(".chi-pod-back-success");
       if (back) back.focus();
