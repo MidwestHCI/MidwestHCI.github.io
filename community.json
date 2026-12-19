@@ -1,8 +1,19 @@
 {
   "community": "MidwestHCI — Approved Community Directory",
-  "updatedAt": "2026-12-19T01:35:02.181Z",
+  "updatedAt": "2026-12-19T17:26:00.000Z",
   "customUniversities": [],
-  "customThemes": [],
+  "customThemes": [
+    {
+      "id": "learning",
+      "label": "Learning",
+      "color": "#22d3ee"
+    },
+    {
+      "id": "design-research",
+      "label": "Design Research",
+      "color": "#f97316"
+    }
+  ],
   "researchers": [
     {
       "id": "member-q-vera-liao",
