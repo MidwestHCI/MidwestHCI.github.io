@@ -12,10 +12,10 @@ Interactive 3D community map for Human-Computer Interaction & Human-AI Collabora
 **Live Map:** [midwesthci.github.io](https://midwesthci.github.io/)
 
 [![Mission](https://img.shields.io/badge/Mission-13294B?style=for-the-badge)](#mission)
-[![How to Join](https://img.shields.io/badge/How_to_Join-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-join-the-map-for-newcomers)
-[![CHI Pod](https://img.shields.io/badge/CHI_Pod-13294B?style=for-the-badge)](#how-to-pre-register-for-our-first-sigchi-pod-event)
-[![Contact Us](https://img.shields.io/badge/Contact_Us-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-contact-us)
+[![How to Join](https://img.shields.io/badge/How_to_Join-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-join-the-community-for-newcomers)
 [![Edit Profiles](https://img.shields.io/badge/Edit_Profiles-13294B?style=for-the-badge)](#how-to-edit-existing-profiles--files)
+[![Events](https://img.shields.io/badge/Events-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-pre-register-for-our-events)
+[![Contact Us](https://img.shields.io/badge/Contact_Us-13294B?style=for-the-badge)](#how-to-contact-us)
 [![Maintainers](https://img.shields.io/badge/Maintainers-0B1B33?style=for-the-badge)](#for-maintainers)
 
 </div>
@@ -27,7 +27,7 @@ Interactive 3D community map for Human-Computer Interaction & Human-AI Collabora
 
 ---
 
-## How to Join the Map (For Newcomers)
+## How to Join the Community (For Newcomers)
 
 Adding yourself takes about a minute and requires no coding.
 
@@ -42,32 +42,6 @@ Prefer to skip the website form? Open a **[Join Request Issue](https://github.co
 
 > [!TIP]
 > **Photo uploads:** use a direct `https://` image URL, drag-and-drop a photo into the GitHub issue so GitHub hosts it, or leave the field blank for an automatic monogram.
-
----
-
-## How to Pre-Register for Our First SIGCHI Pod Event
-
-| Step | What to do |
-| ---: | --- |
-| **1** | Open [midwesthci.github.io](https://midwesthci.github.io/) and click **`Our first CHI Pod!`** in the top bar. |
-| **2** | Review the event schedule and click **`Register the event`**. |
-| **3** | Fill in your name, email, affiliation, and role, then click **`Submit pre-registration`**. |
-
-> [!IMPORTANT]
-> This is a **pre-registration** form. Seats are limited, so submitting does not guarantee a seat. Organizers will follow up by email to confirm attendance.
-
-<img src="docs/chi-pod-preregister.png" alt="Pre-Register for Our first CHI Pod form" width="680">
-
----
-
-## How to Contact Us
-
-| Step | What to do |
-| ---: | --- |
-| **1** | Open [midwesthci.github.io](https://midwesthci.github.io/) and click the **`Contact MidwestHCI`** button in the bottom-left corner. |
-| **2** | Select a topic, enter your name, email (optional or for a reply), and message, then click **`Send Message`**. |
-
-<img src="docs/contact-midwesthci.png" alt="Contact MidwestHCI form" width="680">
 
 ---
 
@@ -113,6 +87,36 @@ Community member profiles live in [`community.json`](community.json).
 ### Option 2: Request an Edit via GitHub Issue
 
 If you prefer not to edit JSON—or your profile is a built-in organizer entry not listed in `community.json`—open a **[new GitHub Issue](https://github.com/MidwestHCI/MidwestHCI.github.io/issues/new)** with your name and the updated details (photo URL, role, lab, or links). An organizer will apply the change for you.
+
+---
+
+## How to Pre-Register for Our Events
+
+Upcoming MidwestHCI events are featured in the top bar of [midwesthci.github.io](https://midwesthci.github.io/), where you can view schedules and submit pre-registration forms.
+
+### Example: Our First SIGCHI Pod Event
+
+| Step | What to do |
+| ---: | --- |
+| **1** | Open [midwesthci.github.io](https://midwesthci.github.io/) and click **`Our first CHI Pod!`** in the top bar. |
+| **2** | Review the event schedule and click **`Register the event`**. |
+| **3** | Fill in your name, email, affiliation, and role, then click **`Submit pre-registration`**. |
+
+> [!IMPORTANT]
+> This is a **pre-registration** form. Seats are limited, so submitting does not guarantee a seat. Organizers will follow up by email to confirm attendance.
+
+<img src="docs/chi-pod-preregister.png" alt="Pre-Register for Our first CHI Pod form" width="340">
+
+---
+
+## How to Contact Us
+
+| Step | What to do |
+| ---: | --- |
+| **1** | Open [midwesthci.github.io](https://midwesthci.github.io/) and click the **`Contact MidwestHCI`** button in the bottom-left corner. |
+| **2** | Select a topic, enter your name, email (optional or for a reply), and message, then click **`Send`**. |
+
+<img src="docs/contact-midwesthci.png" alt="Contact MidwestHCI form" width="340">
 
 ---
 
