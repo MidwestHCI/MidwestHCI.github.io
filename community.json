@@ -1,6 +1,6 @@
 {
   "community": "MidwestHCI — Approved Community Directory",
-  "updatedAt": "2026-12-18T23:24:42.366Z",
+  "updatedAt": "2026-12-19T01:35:02.181Z",
   "customUniversities": [],
   "customThemes": [],
   "researchers": [
@@ -40,6 +40,28 @@
         "social": "https://x.com/jasonwuishere"
       },
       "avatarUrl": "https://www.cs.purdue.edu/people/images-landscape/faculty/jasonwu.jpg",
+      "isSample": false,
+      "isOrganizer": false,
+      "joinedAt": "2026-12-18"
+    },
+    {
+      "id": "member-jinhui-ouyang",
+      "name": "Jinhui Ouyang",
+      "role": "PhD Student in Informatics",
+      "universityId": "uiuc",
+      "lab": "",
+      "themes": [
+        "human-ai",
+        "creative-ai",
+        "health-civic"
+      ],
+      "bio": "Informatics PhD student at UIUC studying human-AI interaction, multimodal human sensing, and ubiquitous computing. Works on collaborative interfaces for creativity and human agency, EEG-based brain-computer interaction, and intelligent experiences across physical and virtual environments.",
+      "links": {
+        "website": "https://www.alphaxiv.org/@jinhui-ouyang",
+        "scholar": "https://scholar.google.com/citations?user=wyXKycAAAAAJ",
+        "social": ""
+      },
+      "avatarUrl": "",
       "isSample": false,
       "isOrganizer": false,
       "joinedAt": "2026-12-18"
