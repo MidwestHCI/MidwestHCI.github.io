@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="midwesthci-logo-dark.png">
-  <img src="midwesthci-logo-uiuc.png" alt="MidwestHCI" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/images/midwesthci-logo-dark.png">
+  <img src="assets/images/midwesthci-logo-uiuc.png" alt="MidwestHCI" width="360">
 </picture>
 
 # Midwest SIGCHI Pod 
@@ -161,6 +161,8 @@ Upcoming MidwestHCI events are featured in the top bar of [midwesthci.github.io]
 | [`community.json`](community.json) | Live directory of approved community members |
 | [`.github/workflows/approve-member.yml`](.github/workflows/approve-member.yml) | Publishes a join request when the `approved` label is added |
 | [`index.html`](index.html) & [`assets/`](assets/) | Site shell and built front-end assets (update via PR to `main`) |
+| [`assets/images/`](assets/images/) | Brand logos used by the live site and README |
+| [`assets/widgets/`](assets/widgets/) | Contact and CHI Pod registration widgets |
 
 </dd></dl>
 
