@@ -131,7 +131,7 @@
   --mwchi-contact-sending-pill-text: #8f320c;
   --mwchi-contact-disabled-bg: rgba(243, 240, 234, 0.72);
   --mwchi-contact-disabled-text: #6f6c66;
-  --mwchi-contact-panel-bg: rgba(255, 255, 255, 0.8);
+  --mwchi-contact-panel-bg: rgba(255, 255, 255, 0.70);
 
   position: fixed;
   /* Keep the card between the top HUD and the launcher/compass stack */
@@ -173,7 +173,7 @@ html[data-theme="dark"] .mwchi-contact-drawer {
   --mwchi-contact-sending-pill-text: #fdba74;
   --mwchi-contact-disabled-bg: rgba(15, 23, 42, 0.55);
   --mwchi-contact-disabled-text: #94a3b8;
-  --mwchi-contact-panel-bg: rgba(15, 26, 44, 0.8);
+  --mwchi-contact-panel-bg: rgba(15, 26, 44, 0.70);
   border-color: rgba(148, 163, 184, 0.3);
   box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.22);
 }
