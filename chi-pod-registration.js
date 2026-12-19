@@ -121,7 +121,7 @@
             [
               el("p", {
                 text:
-                  "This is a pre-registration form. Because seats are limited, submitting this form does not guarantee a seat — organizers will follow up by email to confirm attendance.",
+                  "This is a pre-registration form. Because seats are limited, submitting this form does not guarantee a seat. Organizers will follow up by email to confirm attendance.",
               }),
             ]
           ),
@@ -259,7 +259,7 @@
         el("h3", { text: "Pre-registration received!" }),
         el("p", {
           id: "chi-pod-success-msg",
-          text: "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed — organizers will follow up by email to confirm your spot.",
+          text: "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed. Organizers will follow up by email to confirm your spot.",
         }),
         el("button", {
           type: "button",
@@ -468,8 +468,8 @@
       if (success) success.hidden = false;
       if (msg) {
         msg.textContent = isDemo
-          ? "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed — organizers will follow up by email to confirm your spot. (Demo mode — set CHI_POD_REGISTRATION_WEBHOOK_URL to deliver registrations.)"
-          : "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed — organizers will follow up by email to confirm your spot.";
+          ? "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed. Organizers will follow up by email to confirm your spot. (Demo mode. Set CHI_POD_REGISTRATION_WEBHOOK_URL to deliver registrations.)"
+          : "Thanks for pre-registering for Our first CHI Pod! Seats are limited and not guaranteed. Organizers will follow up by email to confirm your spot.";
       }
       var back = success && success.querySelector(".chi-pod-back-success");
       if (back) back.focus();
