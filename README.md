@@ -12,22 +12,28 @@ Interactive 3D community map for Human-Computer Interaction & Human-AI Collabora
 **Live Map:** [midwesthci.github.io](https://midwesthci.github.io/)
 
 [![Mission](https://img.shields.io/badge/Mission-13294B?style=for-the-badge)](#mission)
-[![How to Join](https://img.shields.io/badge/How_to_Join-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-join-the-community-for-newcomers)
-[![Edit Profiles](https://img.shields.io/badge/Edit_Profiles-13294B?style=for-the-badge)](#how-to-edit-existing-profiles--files)
-[![Events](https://img.shields.io/badge/Events-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-pre-register-for-our-events)
-[![Contact Us](https://img.shields.io/badge/Contact_Us-13294B?style=for-the-badge)](#how-to-contact-us)
+[![How to Join](https://img.shields.io/badge/How_to_Join-FF5F05?style=for-the-badge&labelColor=13294B)](#1-how-to-join-the-community-for-newcomers)
+[![Edit Profiles](https://img.shields.io/badge/Edit_Profiles-13294B?style=for-the-badge)](#2-how-to-edit-existing-profiles--files)
+[![Events](https://img.shields.io/badge/Events-FF5F05?style=for-the-badge&labelColor=13294B)](#3-how-to-pre-register-for-our-events)
+[![Contact Us](https://img.shields.io/badge/Contact_Us-13294B?style=for-the-badge)](#4-how-to-contact-us)
 [![Maintainers](https://img.shields.io/badge/Maintainers-0B1B33?style=for-the-badge)](#for-maintainers)
 
 </div>
 
 ## Mission
 
+<dl><dd>
+
 > [!NOTE]
 > MidwestHCI connects Human-Computer Interaction (HCI) and Human-AI Collaboration researchers, faculty, students, and practitioners across Chicago and Midwest universities. Our mission is to make regional HCI research visible, lower the barrier to cross-campus collaboration, and build an open, welcoming community where newcomers and established labs alike can discover peers, share ideas, and gather across the Midwest.
 
+</dd></dl>
+
 ---
 
-## How to Join the Community (For Newcomers)
+## 1. How to Join the Community (For Newcomers)
+
+<dl><dd>
 
 Adding yourself takes about a minute and requires no coding.
 
@@ -43,11 +49,17 @@ Prefer to skip the website form? Open a **[Join Request Issue](https://github.co
 > [!TIP]
 > **Photo uploads:** use a direct `https://` image URL, drag-and-drop a photo into the GitHub issue so GitHub hosts it, or leave the field blank for an automatic monogram.
 
+</dd></dl>
+
 ---
 
-## How to Edit Existing Profiles & Files
+## 2. How to Edit Existing Profiles & Files
+
+<dl><dd>
 
 ### Option 1: Edit `community.json` via Pull Request
+
+<dl><dd>
 
 Community member profiles live in [`community.json`](community.json).
 
@@ -84,17 +96,29 @@ Community member profiles live in [`community.json`](community.json).
 
 </details>
 
+</dd></dl>
+
 ### Option 2: Request an Edit via GitHub Issue
+
+<dl><dd>
 
 If you prefer not to edit JSON—or your profile is a built-in organizer entry not listed in `community.json`—open a **[new GitHub Issue](https://github.com/MidwestHCI/MidwestHCI.github.io/issues/new)** with your name and the updated details (photo URL, role, lab, or links). An organizer will apply the change for you.
 
+</dd></dl>
+
+</dd></dl>
+
 ---
 
-## How to Pre-Register for Our Events
+## 3. How to Pre-Register for Our Events
+
+<dl><dd>
 
 Upcoming MidwestHCI events are featured in the top bar of [midwesthci.github.io](https://midwesthci.github.io/), where you can view schedules and submit pre-registration forms.
 
 ### Example: Our First SIGCHI Pod Event
+
+<dl><dd>
 
 | Step | What to do |
 | ---: | --- |
@@ -107,9 +131,15 @@ Upcoming MidwestHCI events are featured in the top bar of [midwesthci.github.io]
 
 <img src="docs/chi-pod-preregister.png" alt="Pre-Register for Our first CHI Pod form" width="340">
 
+</dd></dl>
+
+</dd></dl>
+
 ---
 
-## How to Contact Us
+## 4. How to Contact Us
+
+<dl><dd>
 
 | Step | What to do |
 | ---: | --- |
@@ -118,12 +148,18 @@ Upcoming MidwestHCI events are featured in the top bar of [midwesthci.github.io]
 
 <img src="docs/contact-midwesthci.png" alt="Contact MidwestHCI form" width="340">
 
+</dd></dl>
+
 ---
 
 ## For Maintainers
+
+<dl><dd>
 
 | Path | Purpose |
 | --- | --- |
 | [`community.json`](community.json) | Live directory of approved community members |
 | [`.github/workflows/approve-member.yml`](.github/workflows/approve-member.yml) | Publishes a join request when the `approved` label is added |
 | [`index.html`](index.html) & [`assets/`](assets/) | Site shell and built front-end assets (update via PR to `main`) |
+
+</dd></dl>
