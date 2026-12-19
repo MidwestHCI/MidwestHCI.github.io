@@ -14,7 +14,8 @@
 
   // ─── Paste the deployed Apps Script Web App URL ending in /exec ───
   // Example: 'https://script.google.com/macros/s/AKfycb.../exec'
-  var GOOGLE_SCRIPT_WEBHOOK_URL = "";
+  var GOOGLE_SCRIPT_WEBHOOK_URL =
+    "https://script.google.com/macros/s/AKfycbwTHH0xyEAyGUtIhZ3ijcHkcygk9xv8VkRTugEmbZpr5_gvV1YhtXJFXtF6IPxUqYLc/exec";
 
   // Editable welcome copy + topics (shown in the popup)
   var WELCOME_TITLE = "Hi there! 👋";
