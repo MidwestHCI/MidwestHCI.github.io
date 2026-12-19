@@ -9,9 +9,12 @@
 
 Interactive 3D community map for Human-Computer Interaction & Human-AI Collaboration researchers across the Midwest
 
-[![Live Map](https://img.shields.io/badge/Live_Map-midwesthci.github.io-FF5F05?style=for-the-badge&labelColor=13294B)](https://midwesthci.github.io/)
-[![Join the Map](https://img.shields.io/badge/Join_the_Map-Open_Issue-FF5F05?style=for-the-badge&labelColor=13294B)](https://github.com/MidwestHCI/MidwestHCI.github.io/issues/new?template=join-midwesthci.yml)
-[![Community Directory](https://img.shields.io/badge/Community_Directory-community.json-13294B?style=for-the-badge&labelColor=0B1B33)](community.json)
+**Live Map:** [midwesthci.github.io](https://midwesthci.github.io/)
+
+[![Mission](https://img.shields.io/badge/Mission-13294B?style=for-the-badge)](#mission)
+[![How to Join](https://img.shields.io/badge/How_to_Join-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-join-the-map-for-newcomers)
+[![Edit Profiles](https://img.shields.io/badge/Edit_Profiles-13294B?style=for-the-badge)](#how-to-edit-existing-profiles--files)
+[![Maintainers](https://img.shields.io/badge/Maintainers-0B1B33?style=for-the-badge)](#for-maintainers)
 
 </div>
 
