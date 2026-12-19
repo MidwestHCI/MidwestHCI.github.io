@@ -204,12 +204,42 @@
           style: { display: "none" },
         }),
         el(
+          "div",
+          {
+            id: "mwchiContactSendingStatus",
+            className: "mwchi-contact-sending-status",
+            role: "status",
+            "aria-live": "polite",
+            "aria-atomic": "true",
+            "aria-hidden": "true",
+          },
+          [
+            el("span", {
+              className: "mwchi-contact-sending-dots",
+              "aria-hidden": "true",
+            }, [
+              el("span"),
+              el("span"),
+              el("span"),
+            ]),
+            el("span", {
+              className: "mwchi-contact-sending-status-text",
+              text: "",
+            }),
+          ]
+        ),
+        el(
           "button",
           { type: "submit", id: "mwchiContactSubmit", className: "mwchi-contact-submit" },
           [
-            el("span", { text: "Send" }),
+            el("span", {
+              className: "mwchi-contact-submit-spinner",
+              "aria-hidden": "true",
+            }),
+            el("span", { className: "mwchi-contact-submit-label", text: "Send" }),
             (function () {
               var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+              svg.setAttribute("class", "mwchi-contact-submit-icon");
               svg.setAttribute("width", "15");
               svg.setAttribute("height", "15");
               svg.setAttribute("viewBox", "0 0 24 24");
@@ -285,6 +315,13 @@
         hidden: true,
       },
       [
+        el("div", {
+          className: "mwchi-contact-progress",
+          id: "mwchiContactProgress",
+          "aria-hidden": "true",
+        }, [
+          el("div", { className: "mwchi-contact-progress-bar" }),
+        ]),
         el("div", { className: "mwchi-contact-header" }, [
           el("div", { className: "mwchi-contact-header-info" }, [
             el("div", { className: "mwchi-contact-avatar", "aria-hidden": "true" }, [
@@ -344,8 +381,13 @@
       messageEl: document.getElementById("mwchiContactMessage"),
       charCountEl: document.getElementById("mwchiCharCount"),
       submitBtn: document.getElementById("mwchiContactSubmit"),
+      submitLabel: document.querySelector("#mwchiContactSubmit .mwchi-contact-submit-label"),
+      sendingStatus: document.getElementById("mwchiContactSendingStatus"),
+      nameEl: document.getElementById("mwchiContactName"),
+      emailEl: document.getElementById("mwchiContactEmail"),
       successMsg: document.getElementById("mwchiContactSuccessMsg"),
       themePills: pills,
+      pillsWrap: document.querySelector(".mwchi-contact-pills-wrap"),
     };
   }
 
@@ -404,12 +446,50 @@
     localStorage.setItem(STORAGE_HOUR, JSON.stringify(hourData));
   }
 
+  function syncPanelLayoutFlags() {
+    var spotlight = document.getElementById("researcher-spotlight");
+    var directory = document.getElementById("directory-drawer");
+    var spotlightOpen = !!(spotlight && !spotlight.hasAttribute("hidden"));
+    var directoryOpen = !!(directory && directory.classList.contains("is-open"));
+    document.documentElement.classList.toggle("mwchi-spotlight-open", spotlightOpen);
+    document.documentElement.classList.toggle("mwchi-directory-open", directoryOpen);
+  }
+
+  function watchPanelLayout() {
+    syncPanelLayoutFlags();
+
+    var spotlight = document.getElementById("researcher-spotlight");
+    var directory = document.getElementById("directory-drawer");
+    if (!spotlight && !directory) return;
+
+    if (typeof MutationObserver === "undefined") return;
+
+    var observer = new MutationObserver(function () {
+      syncPanelLayoutFlags();
+    });
+
+    if (spotlight) {
+      observer.observe(spotlight, {
+        attributes: true,
+        attributeFilter: ["hidden", "class", "style"],
+      });
+    }
+    if (directory) {
+      observer.observe(directory, {
+        attributes: true,
+        attributeFilter: ["class", "aria-hidden"],
+      });
+    }
+  }
+
   function init() {
     if (document.getElementById("mwchi-contact-root")) return;
 
     var ui = buildWidget();
     var selectedTopic = TOPICS[0] || "General Q&A";
     var formOpenTimestamp = 0;
+
+    watchPanelLayout();
 
     function showAlert(msg, isInfo) {
       ui.alertEl.textContent = msg;
@@ -427,6 +507,7 @@
       ui.drawer.hidden = false;
       ui.launcher.classList.add("is-active");
       ui.launcher.setAttribute("aria-expanded", "true");
+      document.documentElement.classList.add("mwchi-contact-open");
       formOpenTimestamp = Date.now();
       if (!GOOGLE_SCRIPT_WEBHOOK_URL) {
         showAlert(
@@ -443,6 +524,7 @@
       ui.drawer.hidden = true;
       ui.launcher.classList.remove("is-active");
       ui.launcher.setAttribute("aria-expanded", "false");
+      document.documentElement.classList.remove("mwchi-contact-open");
     }
 
     ui.launcher.addEventListener("click", function () {
@@ -460,6 +542,7 @@
 
     ui.themePills.forEach(function (pill) {
       pill.addEventListener("click", function () {
+        if (pill.disabled || ui.form.classList.contains("is-sending")) return;
         ui.themePills.forEach(function (p) {
           p.classList.remove("active");
         });
@@ -475,16 +558,69 @@
       }
     });
 
+    function setFormInteractive(isSending) {
+      var fields = [ui.nameEl, ui.emailEl, ui.messageEl, ui.submitBtn];
+      fields.forEach(function (field) {
+        if (!field) return;
+        field.disabled = isSending;
+      });
+
+      ui.themePills.forEach(function (pill) {
+        pill.disabled = isSending;
+        pill.setAttribute("aria-disabled", isSending ? "true" : "false");
+        pill.tabIndex = isSending ? -1 : 0;
+      });
+
+      if (ui.pillsWrap) {
+        ui.pillsWrap.classList.toggle("is-disabled", isSending);
+      }
+    }
+
+    function setSending(isSending) {
+      ui.drawer.classList.toggle("is-sending", isSending);
+      ui.form.classList.toggle("is-sending", isSending);
+      ui.submitBtn.classList.toggle("is-sending", isSending);
+      ui.form.setAttribute("aria-busy", isSending ? "true" : "false");
+      setFormInteractive(isSending);
+
+      if (ui.submitLabel) {
+        ui.submitLabel.textContent = isSending ? "Sending…" : "Send";
+      }
+
+      if (ui.sendingStatus) {
+        var statusText = ui.sendingStatus.querySelector(".mwchi-contact-sending-status-text");
+        ui.sendingStatus.classList.toggle("is-visible", isSending);
+        ui.sendingStatus.setAttribute("aria-hidden", isSending ? "false" : "true");
+        if (statusText) {
+          statusText.textContent = isSending ? "Sending your message…" : "";
+        }
+      }
+
+      if (isSending) {
+        ui.submitBtn.setAttribute("aria-label", "Sending message");
+      } else {
+        ui.submitBtn.removeAttribute("aria-label");
+      }
+    }
+
     function showSuccess(isDemo) {
+      setSending(false);
       ui.form.style.display = "none";
       ui.successMsg.textContent = isDemo
         ? "Thank you! Your message has been sent to the MidwestHCI team. (Demo mode — configure GOOGLE_SCRIPT_WEBHOOK_URL to deliver to the Sheet.)"
         : "Thank you! Your message has been sent to the MidwestHCI team.";
       ui.successState.style.display = "flex";
+      ui.successState.setAttribute("tabindex", "-1");
+      try {
+        ui.successState.focus({ preventScroll: true });
+      } catch (err) {
+        /* focus optional */
+      }
     }
 
     ui.form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (ui.form.classList.contains("is-sending")) return;
       clearAlert();
 
       var honeypot = document.getElementById("mwchi_company_website");
@@ -519,28 +655,24 @@
 
       var payload = {
         topic: selectedTopic,
-        name: sanitizeFormulaInjection(document.getElementById("mwchiContactName").value),
-        email: sanitizeFormulaInjection(document.getElementById("mwchiContactEmail").value),
+        name: sanitizeFormulaInjection(ui.nameEl ? ui.nameEl.value : ""),
+        email: sanitizeFormulaInjection(ui.emailEl ? ui.emailEl.value : ""),
         message: sanitizeFormulaInjection(messageRaw).slice(0, MAX_MESSAGE),
         user_agent: navigator.userAgent,
         submitted_at: new Date().toISOString(),
       };
 
-      var label = ui.submitBtn.querySelector("span");
-      ui.submitBtn.disabled = true;
-      if (label) label.textContent = "Sending...";
+      setSending(true);
 
       if (!GOOGLE_SCRIPT_WEBHOOK_URL) {
         setTimeout(function () {
           recordSubmission();
           showSuccess(true);
-          ui.submitBtn.disabled = false;
-          if (label) label.textContent = "Send";
           console.log("MidwestHCI Contact Form submitted (Demo Mode). Payload:", payload);
           console.info(
             "To store responses in Google Sheets, deploy google_apps_script.js and set GOOGLE_SCRIPT_WEBHOOK_URL in contact-widget.js."
           );
-        }, 600);
+        }, 900);
         return;
       }
 
@@ -558,15 +690,13 @@
         })
         .catch(function (err) {
           console.error("Submission error:", err);
+          setSending(false);
           showAlert("We encountered a temporary network issue. Please try again in a moment.");
-        })
-        .finally(function () {
-          ui.submitBtn.disabled = false;
-          if (label) label.textContent = "Send";
         });
     });
 
     ui.resetBtn.addEventListener("click", function () {
+      setSending(false);
       ui.form.reset();
       ui.charCountEl.textContent = "0";
       clearAlert();
