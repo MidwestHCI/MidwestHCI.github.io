@@ -13,6 +13,8 @@ Interactive 3D community map for Human-Computer Interaction & Human-AI Collabora
 
 [![Mission](https://img.shields.io/badge/Mission-13294B?style=for-the-badge)](#mission)
 [![How to Join](https://img.shields.io/badge/How_to_Join-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-join-the-map-for-newcomers)
+[![CHI Pod](https://img.shields.io/badge/CHI_Pod-13294B?style=for-the-badge)](#how-to-pre-register-for-our-first-sigchi-pod-event)
+[![Contact Us](https://img.shields.io/badge/Contact_Us-FF5F05?style=for-the-badge&labelColor=13294B)](#how-to-contact-us)
 [![Edit Profiles](https://img.shields.io/badge/Edit_Profiles-13294B?style=for-the-badge)](#how-to-edit-existing-profiles--files)
 [![Maintainers](https://img.shields.io/badge/Maintainers-0B1B33?style=for-the-badge)](#for-maintainers)
 
@@ -40,6 +42,32 @@ Prefer to skip the website form? Open a **[Join Request Issue](https://github.co
 
 > [!TIP]
 > **Photo uploads:** use a direct `https://` image URL, drag-and-drop a photo into the GitHub issue so GitHub hosts it, or leave the field blank for an automatic monogram.
+
+---
+
+## How to Pre-Register for Our First SIGCHI Pod Event
+
+| Step | What to do |
+| ---: | --- |
+| **1** | Open [midwesthci.github.io](https://midwesthci.github.io/) and click **`Our first CHI Pod!`** in the top bar. |
+| **2** | Review the event schedule and click **`Register the event`**. |
+| **3** | Fill in your name, email, affiliation, and role, then click **`Submit pre-registration`**. |
+
+> [!IMPORTANT]
+> This is a **pre-registration** form. Seats are limited, so submitting does not guarantee a seat. Organizers will follow up by email to confirm attendance.
+
+<img src="docs/chi-pod-preregister.png" alt="Pre-Register for Our first CHI Pod form" width="680">
+
+---
+
+## How to Contact Us
+
+| Step | What to do |
+| ---: | --- |
+| **1** | Open [midwesthci.github.io](https://midwesthci.github.io/) and click the **`Contact MidwestHCI`** button in the bottom-left corner. |
+| **2** | Select a topic, enter your name, email (optional or for a reply), and message, then click **`Send Message`**. |
+
+<img src="docs/contact-midwesthci.png" alt="Contact MidwestHCI form" width="680">
 
 ---
 
