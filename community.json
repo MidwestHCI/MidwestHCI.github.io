@@ -1,6 +1,6 @@
 {
   "community": "MidwestHCI — Approved Community Directory",
-  "updatedAt": "2026-12-19T17:26:00.000Z",
+  "updatedAt": "2026-12-22T06:11:51.820Z",
   "customUniversities": [],
   "customThemes": [
     {
@@ -12,6 +12,11 @@
       "id": "design-research",
       "label": "Design Research",
       "color": "#f97316"
+    },
+    {
+      "id": "human-ai-alignment",
+      "label": "Human-AI Alignment",
+      "color": "#f59e0b"
     }
   ],
   "researchers": [
@@ -76,6 +81,27 @@
       "isSample": false,
       "isOrganizer": false,
       "joinedAt": "2026-12-18"
+    },
+    {
+      "id": "member-1797919305251",
+      "name": "Fatima Ali",
+      "role": "Ph.D. Student, Computer Science",
+      "universityId": "uiuc",
+      "lab": "SALT Lab",
+      "themes": [
+        "human-ai",
+        "human-ai-alignment"
+      ],
+      "bio": "Computer Science Ph.D. researcher at UIUC working at the intersection of HCI and Human–AI Interaction, with a focus on proactive AI,  and human–AI alignment.",
+      "links": {
+        "website": "https://saltpubs.github.io/",
+        "scholar": "https://scholar.google.com/citations?user=HuCJ7IsAAAAJ&hl=en",
+        "social": ""
+      },
+      "avatarUrl": "",
+      "isSample": false,
+      "isOrganizer": false,
+      "joinedAt": "2026-12-22"
     }
   ]
 }
